@@ -1,0 +1,699 @@
+.widget-root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 3.2vh 4.3vw;
+  background: var(--widget-bg);
+  border: 1px solid var(--widget-border);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.widget-header,
+.widget-footer {
+  display: flex;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-header {
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 3.7vh;
+}
+
+.widget-body {
+  box-sizing: border-box;
+  display: flex;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.widget-footer {
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  padding-top: 3.7vh;
+}
+
+.widget-footer .widget-primary-cta {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 10vh;
+  height: 10vh;
+  padding: 0 4.3vw;
+  background: var(--cta-bg, var(--text-primary));
+  border-radius: var(--radius-xl);
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: 10vh;
+}
+
+.widget-primary-cta .widget-primary-cta-text {
+  color: var(--cta-fg, var(--text-inverse));
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.widget-adaptive {
+  display: flex;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 0;
+}
+
+.widget-state-message {
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ---------- 业务布局：六页共用 ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  width: 100%;
+  min-height: 0;
+}
+
+.header-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.header-step {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.header-action {
+  padding: 2px 0 2px 8px;
+}
+
+.header-action-text {
+  color: var(--cta-bg);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* ---------- 封面页 ---------- */
+.page-cover {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cover-eyebrow {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.cover-subtitle {
+  color: var(--text-primary);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.cover-desc {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 21px;
+  white-space: normal;
+}
+
+/* ---------- 讲解页 ---------- */
+.page-lesson {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.lesson-hint {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+  flex-shrink: 0;
+}
+
+.staff-zone {
+  position: relative;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  width: 100%;
+  min-height: 88px;
+}
+
+.staff-zone--quiz {
+  min-height: 80px;
+}
+
+.staff-lines {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+}
+
+.staff-zone--quiz .staff-lines {
+  top: 20px;
+  bottom: 20px;
+}
+
+.staff-lines-tracks {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.staff-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--staff-line);
+}
+
+.staff-clef {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 72px;
+  height: 120%;
+  transform: translateY(-50%);
+}
+
+.staff-clef-fallback {
+  background-color: var(--note-fill);
+  opacity: 0.4;
+  border-radius: 4px;
+}
+
+.staff-note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+}
+
+.staff-note-glyph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.staff-note-head {
+  width: 15px;
+  height: 11px;
+  background-color: var(--note-fill);
+  border-radius: 50%;
+  transform: rotate(-16deg);
+}
+
+.staff-note-stem {
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 2px;
+  height: 14px;
+  margin-left: 5px;
+  background-color: var(--note-fill);
+  border-radius: 1px;
+}
+
+.staff-note-head.is-highlight {
+  background-color: var(--note-highlight);
+  box-shadow: 0 0 0 4px rgba(201, 154, 58, 0.18);
+}
+
+.staff-note-stem.is-highlight {
+  background-color: var(--note-highlight);
+}
+
+.staff-note--highlight {
+  width: 44px;
+  height: 44px;
+}
+
+.lesson-mnemonic {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.mnemonic-line {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 500;
+}
+
+/* ---------- 选曲页 ---------- */
+.page-song-select {
+  justify-content: center;
+  gap: 10px;
+}
+
+.song-hint {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+  flex-shrink: 0;
+}
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.song-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 14px;
+  background-color: var(--item-bg);
+  border: 1px solid var(--item-border);
+  border-radius: 10px;
+}
+
+.song-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.song-item-name {
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.song-item-desc {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.song-tip {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 2px;
+  background-color: var(--result-bg);
+  border: 1px solid var(--result-border);
+  border-radius: 10px;
+}
+
+.song-tip-text {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 17px;
+  white-space: normal;
+}
+
+.song-item-go {
+  color: var(--cta-bg);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 600;
+  padding-left: 8px;
+}
+
+/* ---------- 曲谱弹奏页 ---------- */
+.page-song-play {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.staff-zone--song {
+  min-height: 104px;
+}
+
+.staff-lines--song {
+  top: 24%;
+  bottom: 24%;
+}
+
+.staff-clef--song {
+  width: 46px;
+  height: 145%;
+}
+
+.song-staff-note {
+  width: 24px;
+  height: 24px;
+}
+
+.song-note-glyph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.song-note-head {
+  width: 13px;
+  height: 10px;
+  background-color: transparent;
+  border: 2px solid var(--text-quaternary);
+  border-radius: 50%;
+  transform: rotate(-16deg);
+}
+
+.song-note-head.is-current {
+  background-color: var(--note-highlight);
+  border-color: var(--note-highlight);
+  box-shadow: 0 0 0 4px rgba(201, 154, 58, 0.18);
+}
+
+.song-note-head.is-done {
+  background-color: var(--note-fill);
+  border-color: var(--note-fill);
+}
+
+.song-note-stem {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  width: 2px;
+  height: 13px;
+  margin-left: 4px;
+  background-color: var(--text-quaternary);
+  border-radius: 1px;
+}
+
+.song-note-stem.is-current {
+  background-color: var(--note-highlight);
+}
+
+.song-note-stem.is-done {
+  background-color: var(--note-fill);
+}
+
+.song-ledger-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 1px;
+  margin-left: -9px;
+  background-color: var(--staff-line);
+}
+
+.song-keyboard {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  width: 100%;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.song-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0;
+  height: 100%;
+  padding-bottom: 5px;
+  background-color: var(--item-bg);
+  border: 1px solid var(--item-border);
+  border-radius: 8px;
+}
+
+.song-key.is-wrong {
+  background-color: var(--status-error-bg);
+  border-color: var(--status-error);
+}
+
+.song-key-label {
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.song-key-solfa {
+  color: var(--text-quaternary);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.song-feedback {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  line-height: 15px;
+  flex-shrink: 0;
+}
+
+.song-feedback.is-correct {
+  color: var(--status-success);
+}
+
+.song-feedback.is-wrong {
+  color: var(--status-error);
+}
+
+.song-feedback.is-done {
+  color: var(--status-success);
+  font-weight: 600;
+}
+
+/* ---------- 答题页 ---------- */
+.page-quiz {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.quiz-prompt {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  background-color: var(--item-bg);
+  border: 1px solid var(--item-border);
+  border-radius: 10px;
+}
+
+.quiz-option.is-selected {
+  background-color: var(--item-selected-bg);
+  border-color: var(--item-selected-border);
+}
+
+.quiz-option-text {
+  color: var(--item-text);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+/* ---------- 总结页 ---------- */
+.page-summary {
+  justify-content: center;
+  gap: 12px;
+}
+
+.summary-title {
+  color: var(--text-primary);
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 600;
+}
+
+.summary-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  background-color: var(--result-bg);
+  border: 1px solid var(--result-border);
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.summary-line {
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.summary-tip {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: normal;
+}
+
+/* ---------- 弹窗 ---------- */
+.card-modal-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(43, 33, 16, 0.42);
+  z-index: 10;
+}
+
+.card-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 18px 16px 14px;
+  background-color: var(--widget-bg);
+  border: 1px solid var(--widget-border);
+  border-radius: 14px;
+}
+
+.modal-title {
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.modal-title.is-correct {
+  color: var(--status-success);
+}
+
+.modal-title.is-wrong {
+  color: var(--status-error);
+}
+
+.modal-title.is-note {
+  color: var(--text-primary);
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.modal-detail {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 19px;
+  text-align: center;
+  white-space: normal;
+}
+
+.modal-audio-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 18px;
+  margin-top: 12px;
+  border: 1px solid var(--line-primary);
+  border-radius: 999px;
+}
+
+.modal-audio-btn-text {
+  color: var(--cta-bg);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.modal-audio-error {
+  margin-top: 6px;
+  color: var(--status-error);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.modal-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 38px;
+  margin-top: 12px;
+  background-color: var(--cta-bg);
+  border-radius: 10px;
+}
+
+.modal-confirm-text {
+  color: var(--cta-fg);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}

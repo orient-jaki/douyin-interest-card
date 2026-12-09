@@ -1,0 +1,25 @@
+{
+  "AppID": "tt28ba5e07b6caa42f01",
+  "CardAppID": "tt08a47e1996d4843722",
+  "PlanName": "五线谱认音 - 高音谱号入门练习计划",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7715479740043414323_ext/imagex-q75/2cf1bf5f0b5e.png",
+  "PrimaryColor": "#8c660d",
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7715479740043414323_ext/872c468076ae.wav",
+  "BgmConfig": {
+    "auto_play": false,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0
+  },
+  "Button": "去认音手册",
+  "RecommendReasonPrefix": "零基础学",
+  "RecommendReasonSuffix": "五线谱认音",
+  "ContentInfoList": [
+    {
+      "PageIndex": "",
+      "PageURL": "https://m.zjbyte.net/share/douyin/?token=RjExMjlCRjgwQThCNzZqdmFlMWRh&share_channel=copy"
+    }
+  ]
+}
